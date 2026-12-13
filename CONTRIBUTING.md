@@ -76,7 +76,7 @@ soop 실행
   -> 런처가 소유한 localhost 리스닝 소켓 준비 확인
   -> Chromium 앱 창 실행
   -> Chromium 창 종료
-  -> SOOPLiveLauncher, SOOPStreamer, wineserver 종료
+  -> SOOPLiveLauncher, SOOPLiveViewer, wineserver 종료
   -> 런처 소켓 닫힘
 ```
 
@@ -139,16 +139,17 @@ VC71 런타임과 런처 DLL은 패키지에 포함하지 않는다.
 - 무인 설치 인자: `/S` (대소문자 구분)
 
 이 설치 프로그램은 현재 파일을 다시 내려받는 부트스트랩이므로 flake에서는
-사용하지 않는다. 대신
-`https://creatorup.sooplive.com/SOOP/SOOPFileList.xml`의 안정 채널 파일을
-직접 고정한다. 현재 고정한 실행 파일은 다음과 같다. 두 파일의 PE 파일·제품 버전과
-압축 파일 해시를 확인했다. 같은 버전으로 바이너리가 재배포될 수 있으므로
-버전과 해시를 함께 갱신한다.
+사용하지 않는다. 안정 채널 URL에서 압축 파일을 직접 내려받아 고정한다.
+런처 1.0.2.0은 재생 에이전트로 `SOOPLiveViewer.exe`를 찾는다.
+2026-12-13에 확인한 `SOOPFileList.xml`에는 기존 `SOOPStreamer.exe.gz`가
+남아 있고 새 뷰어는 빠져 있었다. 아래 버전은 실행 파일의 PE 메타데이터에서
+확인했고, SHA-256은 내려받은 압축 파일을 기준으로 계산했다. 같은 버전이
+재배포될 수 있으므로 버전과 해시를 함께 확인한다.
 
 | 파일 | 버전 | 압축 파일 SHA-256 SRI |
 |---|---|---|
-| `SOOPLiveLauncher.exe.gz` | `1.0.0.0` | `sha256-KeoItPEyXpcFzcGfZzgELAxzEGK3abKc9Xc6a7M/5G8=` |
-| `SOOPStreamer.exe.gz` | `2.3.32.0` | `sha256-n7yP9tvfAUwfNEk5eutfhsb/NkoR1FY5Dzz/pSYKehg=` |
+| `SOOPLiveLauncher.exe.gz` | `1.0.2.0` | `sha256-YwbtaKFRGzSJV7co3wTi/hlidZSs/+CUx2UsTh8b9v8=` |
+| `SOOPLiveViewer.exe.gz` | `2.3.40.0` | `sha256-MhnsYZJbaj3k4zwkkrO1l8Lg9H4buedsdudayngiMs8=` |
 
 라이선스와 제거 프로그램도 `package.nix`의 해시로 고정한다. 앱 아이콘은
 새 런처의 `IDI_ICON1` 리소스에서 추출한다.

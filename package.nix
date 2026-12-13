@@ -21,8 +21,8 @@ let
   wine = wineWow64Packages.stable;
 
   upstream = {
-    launcherVersion = "1.0.0.0";
-    streamerVersion = "2.3.32.0";
+    launcherVersion = "1.0.2.0";
+    viewerVersion = "2.3.40.0";
     baseUrl = "https://creatorup.sooplive.com/SOOP";
     installerUrl = "https://creatorup.sooplive.com/SOOPStreamer_installer.exe";
     installerHash = "sha256-KA/yXxdcZitMVA7PQKDM8/nLsazBqWguQiPvqsTkp/0=";
@@ -34,19 +34,19 @@ let
   appFiles = [
     {
       name = "Uninstall.exe.gz";
-      hash = "sha256-YpeW2iwzUAbxAEuA/rB5XUhA/JDqFU+XMziiOzYI07Q=";
+      hash = "sha256-YqXAAO9RdWDCFSt3N7yzdtlAoVSHj9QRSuf4TOHUGp4=";
     }
     {
       name = "SOOPLiveLauncher.exe.gz";
-      hash = "sha256-KeoItPEyXpcFzcGfZzgELAxzEGK3abKc9Xc6a7M/5G8=";
+      hash = "sha256-YwbtaKFRGzSJV7co3wTi/hlidZSs/+CUx2UsTh8b9v8=";
     }
     {
       name = "license.txt.gz";
-      hash = "sha256-R408jxMIRw21krQmly3nTDun6FNfPIU1JQSL1WGfoYc=";
+      hash = "sha256-Yph5www+syH2vl4b6uzae0KMkePEwiM9jm2jth2OZ/o=";
     }
     {
-      name = "SOOPStreamer.exe.gz";
-      hash = "sha256-n7yP9tvfAUwfNEk5eutfhsb/NkoR1FY5Dzz/pSYKehg=";
+      name = "SOOPLiveViewer.exe.gz";
+      hash = "sha256-MhnsYZJbaj3k4zwkkrO1l8Lg9H4buedsdudayngiMs8=";
     }
   ];
 
@@ -136,7 +136,7 @@ let
 in
 stdenvNoCC.mkDerivation {
   pname = "soop-grid";
-  version = upstream.streamerVersion;
+  version = upstream.viewerVersion;
 
   dontUnpack = true;
   strictDeps = true;
@@ -194,7 +194,7 @@ stdenvNoCC.mkDerivation {
     wrapProgram "$out/bin/soop-grid" \
       --prefix PATH : "${runtimePath}" \
       --set SOOP_GRID_PAYLOAD_DIR "$out/share/soop-grid/payload" \
-      --set SOOP_GRID_SEED_VERSION "${upstream.launcherVersion}-${upstream.streamerVersion}-${builtins.hashString "sha256" (builtins.toJSON appFiles)}"
+      --set SOOP_GRID_SEED_VERSION "${upstream.launcherVersion}-${upstream.viewerVersion}-${builtins.hashString "sha256" (builtins.toJSON appFiles)}"
   '';
 
   passthru = {
