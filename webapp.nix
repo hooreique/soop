@@ -14,6 +14,8 @@
 }:
 
 let
+  soopChromium = chromium.override { enableWideVine = true; };
+
   iconSizes = [
     "256x256"
     "128x128"
@@ -114,7 +116,7 @@ stdenvNoCC.mkDerivation {
     wrapProgram "$out/bin/soop" \
       --prefix PATH : "${runtimePath}" \
       --set SOOP_GRID_BIN "${lib.getExe soopGrid}" \
-      --set SOOP_CHROMIUM_BIN "${lib.getExe chromium}" \
+      --set SOOP_CHROMIUM_BIN "${lib.getExe soopChromium}" \
       --set SOOP_EXTENSION_DIR "$out/share/soop/same-window-extension"
   '';
 
